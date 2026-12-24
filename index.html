@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Libre+Baskerville:ital@1&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="16x16" href="icon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32x32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="icon-48x48.png">
@@ -20,16 +20,17 @@
 <link rel="apple-touch-icon" sizes="80x80" href="apple-touch-icon-80x80.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#080808">
+<meta name="app-version" content="4.0.0-20261224">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Sculpt Eric">
-<meta name="description" content="Your Personal Fitness Trainer — Track body composition, strength, and your transformation story.">
+<meta name="description" content="Sculpt Eric · 雕塑艾瑞克 — 你的私人健身教练。身体成分、力量训练与蜕变全记录。Your Personal Fitness Trainer.">
 <title>Sculpt Eric</title>
 <style>
 :root { --black:#080808; --black2:#0d0d0d; --black3:#141414; --card:#111111; --card2:#161616; --border:#1e1e1e; --border2:#2a2a2a; --green:#00E676; --green2:#00C853; --green-dim:rgba(0,230,118,0.08); --green-dim2:rgba(0,230,118,0.15); --white:#FFFFFF; --gray1:#DDDDDD; --gray2:#999999; --gray3:#666666; --gray4:#444444; --red:#FF3B30; --amber:#FF9F0A; --radius:24px; --radius-sm:16px; }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--black)}
-body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Noto Sans SC',sans-serif;background:var(--black);color:var(--white);max-width:430px;margin:0 auto;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','PingFang SC','Noto Sans SC','Helvetica Neue',sans-serif;background:var(--black);color:var(--white);max-width:430px;margin:0 auto;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 
 /* ── Splash ── */
 #splash{position:fixed;inset:0;z-index:9999;background:#080808;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -52,14 +53,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
 .header-row{display:flex;align-items:center;justify-content:space-between}
 .app-wordmark{display:flex;flex-direction:column}
-.app-wordmark-en{font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--white)}
-.app-wordmark-cn{font-size:9px;font-weight:500;color:var(--gray3);letter-spacing:2px;margin-top:1px}
+.app-wordmark-cn{font-size:15px;font-weight:800;letter-spacing:1px;color:var(--white)}
+.app-wordmark-en{font-size:7.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray3);margin-top:1px}
 .score-pills{display:flex;gap:8px}
 .score-pill{display:flex;align-items:center;gap:6px;background:var(--green-dim);border:1px solid rgba(0,230,118,0.2);border-radius:40px;padding:6px 14px;backdrop-filter:blur(8px)}
 .score-pill-num{font-size:16px;font-weight:800;color:var(--green);letter-spacing:-0.5px}
 .score-pill-label{display:flex;flex-direction:column;align-items:flex-start}
-.score-pill-label-en{font-size:7px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green);line-height:1}
-.score-pill-label-cn{font-size:7px;font-weight:500;color:var(--green);opacity:0.7;line-height:1;margin-top:1px}
+.score-pill-label-en{font-size:6px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green);opacity:0.65;line-height:1;margin-top:1px}
+.score-pill-label-cn{font-size:9px;font-weight:700;color:var(--green);line-height:1}
 
 /* ── Tab bar ── */
 .tab-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(8,8,8,0.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid rgba(255,255,255,0.04);display:flex;z-index:200;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -68,10 +69,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .tab.active .tab-icon-wrap{background:var(--green-dim);box-shadow:0 0 16px rgba(0,230,118,0.1)}
 .tab-icon{width:18px;height:18px;fill:var(--gray4);transition:fill 0.2s}
 .tab.active .tab-icon{fill:var(--green)}
-.tab-label-en{font-size:9px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--gray4);transition:color 0.2s;line-height:1}
-.tab-label-cn{font-size:7px;font-weight:500;color:var(--gray4);transition:color 0.2s;line-height:1;margin-top:1px}
-.tab.active .tab-label-en{color:var(--green)}
-.tab.active .tab-label-cn{color:var(--green);opacity:0.7}
+.tab-label-en{font-size:6.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray4);transition:color 0.2s;line-height:1}
+.tab-label-cn{font-size:9.5px;font-weight:600;color:var(--gray3);transition:color 0.2s;line-height:1;margin-top:1px}
+.tab.active .tab-label-en{color:var(--green);opacity:0.65}
+.tab.active .tab-label-cn{color:var(--green)}
 
 /* ── Page ── */
 .page{display:none;padding:0 0 90px;min-height:100vh}
@@ -80,8 +81,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 
 /* ── Section label bilingual ── */
 .section-label{padding:32px 20px 14px}
-.section-label-en{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray2)}
-.section-label-cn{font-size:11px;font-weight:500;color:var(--gray3);margin-top:3px}
+.section-label-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray3)}
+.section-label-cn{font-size:14px;font-weight:700;color:var(--gray1);margin-top:3px}
 
 /* ============================================================
    PAGE: BODY — Dashboard
@@ -89,8 +90,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .body-hero{padding:28px 20px 24px;position:relative;overflow:hidden}
 .body-hero::before{content:'';position:absolute;top:-60px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(0,230,118,0.04) 0%,transparent 70%);pointer-events:none}
 .body-hero-date{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.body-hero-date-en{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green)}
-.body-hero-date-cn{font-size:10px;font-weight:500;color:var(--gray3)}
+.body-hero-date-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);opacity:0.8}
+.body-hero-date-cn{font-size:13px;font-weight:600;color:var(--gray1)}
 .body-hero-title{font-size:36px;font-weight:800;line-height:1.08;letter-spacing:-1.5px;color:var(--white)}
 .body-hero-title span{color:var(--green)}
 .body-hero-sub{font-size:13px;color:var(--gray2);line-height:1.6;margin-top:6px}
@@ -108,8 +109,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .ring-val{font-size:24px;font-weight:800;letter-spacing:-1px;line-height:1;color:var(--white)}
 .ring-val.green{color:var(--green)}
 .ring-unit{font-size:10px;font-weight:600;color:var(--gray2);display:block;margin-top:1px}
-.ring-label-en{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray2)}
-.ring-label-cn{font-size:8px;font-weight:500;color:var(--gray3);margin-top:2px}
+.ring-label-en{font-size:7px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray4)}
+.ring-label-cn{font-size:10px;font-weight:600;color:var(--gray2);margin-top:2px}
 .ring-trend{font-size:10px;font-weight:600;display:inline-flex;align-items:center;gap:2px;padding:2px 7px;border-radius:20px;background:rgba(0,230,118,0.06);border:1px solid rgba(0,230,118,0.12);color:var(--green);margin-top:5px}
 .ring-trend.warn{background:rgba(255,159,10,0.06);border-color:rgba(255,159,10,0.12);color:var(--amber)}
 
@@ -118,8 +119,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .bmi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#00BFA5,transparent)}
 .bmi-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
 .bmi-header-left{display:flex;flex-direction:column;gap:2px}
-.bmi-title-en{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray2)}
-.bmi-title-cn{font-size:10px;font-weight:500;color:var(--gray3)}
+.bmi-title-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray3)}
+.bmi-title-cn{font-size:13px;font-weight:600;color:var(--gray1)}
 .bmi-val{font-size:42px;font-weight:800;letter-spacing:-2px;line-height:1;color:var(--white)}
 .bmi-val.green{color:var(--green)}
 .bmi-unit{font-size:13px;font-weight:600;color:var(--gray2)}
@@ -128,15 +129,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .bmi-gauge-labels{display:flex;justify-content:space-between;font-size:8px;color:var(--gray4);font-weight:600}
 .bmi-status{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
 .bmi-status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
-.bmi-status-text{font-size:12px;font-weight:600;color:var(--white)}
-.bmi-status-text-cn{font-size:11px;font-weight:400;color:var(--gray2);margin-left:auto}
+.bmi-status-text-cn{font-size:13px;font-weight:700;color:var(--white)}
+.bmi-status-text-en{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray3);margin-left:auto}
 
 /* ── Composition Card with Donut ── */
 .comp-card{margin:0 16px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden}
 .comp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--amber),transparent)}
 .comp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.comp-title-en{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray2)}
-.comp-title-cn{font-size:10px;font-weight:500;color:var(--gray3)}
+.comp-title-en{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray4)}
+.comp-title-cn{font-size:13px;font-weight:700;color:var(--gray1)}
 .comp-body{display:flex;align-items:center;gap:16px}
 .comp-donut{flex-shrink:0;position:relative;width:120px;height:120px}
 .comp-donut svg{width:120px;height:120px;transform:rotate(-90deg)}
@@ -152,23 +153,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .comp-val{font-size:18px;font-weight:800;letter-spacing:-0.5px;color:var(--white);line-height:1}
 .comp-val.green{color:var(--green)}
 .comp-unit{font-size:10px;font-weight:500;color:var(--gray2)}
-.comp-name-en{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray3)}
-.comp-name-cn{font-size:9px;font-weight:400;color:var(--gray4)}
+.comp-name-en{font-size:7px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray4)}
+.comp-name-cn{font-size:10px;font-weight:500;color:var(--gray2);margin-top:1px}
 
 /* ── Health Card ── */
 .health-card{margin:0 16px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden}
 .health-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),transparent)}
 .health-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.health-title-en{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray2)}
-.health-title-cn{font-size:10px;font-weight:500;color:var(--gray3)}
+.health-title-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray3)}
+.health-title-cn{font-size:13px;font-weight:600;color:var(--gray1)}
 .health-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px}
 .health-item{display:flex;flex-direction:column;gap:2px;background:var(--black2);border-radius:12px;padding:12px 14px;border:1px solid rgba(255,255,255,0.03)}
 .health-top{display:flex;align-items:baseline;gap:4px}
 .health-val{font-size:22px;font-weight:800;letter-spacing:-1px;color:var(--white);line-height:1}
 .health-val.green{color:var(--green)}
 .health-unit{font-size:11px;font-weight:600;color:var(--gray2)}
-.health-name-en{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray3)}
-.health-name-cn{font-size:9px;font-weight:400;color:var(--gray4);margin-top:1px}
+.health-name-en{font-size:7px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray4)}
+.health-name-cn{font-size:10px;font-weight:500;color:var(--gray2);margin-top:1px}
 .health-status{font-size:10px;font-weight:600;color:var(--green);margin-top:3px}
 .health-status.warn{color:var(--amber)}
 
@@ -176,8 +177,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .posture-card{margin:0 16px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden}
 .posture-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--amber),transparent)}
 .posture-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.posture-title-en{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray2)}
-.posture-title-cn{font-size:10px;font-weight:500;color:var(--gray3)}
+.posture-title-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray3)}
+.posture-title-cn{font-size:13px;font-weight:600;color:var(--gray1)}
 .posture-score{font-size:14px;font-weight:800;color:var(--amber)}
 .posture-list{display:flex;flex-wrap:wrap;gap:6px}
 .posture-tag{font-size:11px;font-weight:600;color:var(--gray2);background:var(--black2);border:1px solid var(--border);border-radius:20px;padding:5px 12px;transition:all 0.2s}
@@ -198,8 +199,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
    PAGE: TRENDS
    ============================================================ */
 .trend-hero{padding:32px 24px;border-bottom:1px solid var(--border)}
-.trend-eyebrow-en{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray2)}
-.trend-eyebrow-cn{font-size:10px;font-weight:500;color:var(--gray3);margin-top:2px}
+.trend-eyebrow-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray3)}
+.trend-eyebrow-cn{font-size:13px;font-weight:600;color:var(--gray1);margin-top:2px}
 .trend-number{font-size:88px;font-weight:800;letter-spacing:-4px;line-height:0.9;color:var(--white);margin:8px 0}
 .trend-number .unit{font-size:28px;font-weight:600;letter-spacing:-1px;color:var(--gray2)}
 .trend-number.green{color:var(--green)}
@@ -208,8 +209,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 
 .progress-block{padding:24px;border-bottom:1px solid var(--border)}
 .progress-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
-.progress-label-en{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray2)}
-.progress-label-cn{font-size:10px;font-weight:500;color:var(--gray3);margin-top:2px}
+.progress-label-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray3)}
+.progress-label-cn{font-size:13px;font-weight:600;color:var(--gray1);margin-top:2px}
 .progress-pct{font-size:28px;font-weight:800;letter-spacing:-1px;color:var(--white)}
 .progress-track{height:6px;background:var(--border2);border-radius:3px;overflow:hidden;margin-bottom:10px}
 .progress-fill{height:100%;border-radius:3px;background:var(--green);transition:width 1.2s cubic-bezier(.4,0,.2,1);position:relative}
@@ -222,19 +223,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .kpi-cell{padding:20px 16px;border-right:1px solid var(--border)}
 .kpi-cell:last-child{border-right:none}
 .kpi-val{font-size:22px;font-weight:800;letter-spacing:-0.5px;color:var(--white);margin-bottom:4px}
-.kpi-lbl-en{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray3)}
-.kpi-lbl-cn{font-size:9px;font-weight:400;color:var(--gray4);margin-top:1px}
+.kpi-lbl-en{font-size:7.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray4)}
+.kpi-lbl-cn{font-size:10.5px;font-weight:500;color:var(--gray2);margin-top:1px}
 
 .chart-block{padding:24px;border-bottom:1px solid var(--border)}
 .chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.chart-title-en{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray2)}
-.chart-title-cn{font-size:10px;font-weight:500;color:var(--gray3)}
+.chart-title-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray3)}
+.chart-title-cn{font-size:13px;font-weight:600;color:var(--gray1)}
 .chart-current{font-size:15px;font-weight:700;color:var(--white)}
 .chart-svg{width:100%;overflow:visible;display:block}
 
 .timeline-block{padding:24px}
-.timeline-title-en{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray2)}
-.timeline-title-cn{font-size:10px;font-weight:500;color:var(--gray3);margin-bottom:14px}
+.timeline-title-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray3)}
+.timeline-title-cn{font-size:13px;font-weight:600;color:var(--gray1);margin-bottom:14px}
 .tl-item{display:flex;align-items:flex-start;gap:14px;padding-bottom:20px;position:relative}
 .tl-item:not(:last-child)::after{content:'';position:absolute;left:14px;top:28px;width:1px;height:calc(100% - 8px);background:var(--border2)}
 .tl-node{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:1px solid var(--border2);background:var(--black3);color:var(--gray2);position:relative;z-index:1}
@@ -248,8 +249,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
    PAGE: TRAIN
    ============================================================ */
 .train-hero{padding:32px 24px 28px;border-bottom:1px solid var(--border)}
-.train-hero-label-en{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green)}
-.train-hero-label-cn{font-size:10px;font-weight:500;color:var(--green);opacity:0.7;margin-top:1px}
+.train-hero-label-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);opacity:0.75}
+.train-hero-label-cn{font-size:14px;font-weight:700;color:var(--green);opacity:1;margin-top:2px}
 .train-hero-title{font-size:40px;font-weight:800;letter-spacing:-2px;line-height:1;color:var(--white);margin-bottom:10px}
 .train-hero-sub{font-size:14px;color:var(--gray2);line-height:1.5}
 .train-hero-sub strong{color:var(--white)}
@@ -264,8 +265,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 
 .pullup-card{margin:0 16px 16px;background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden}
 .pullup-header{padding:20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.pullup-title-en{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray2)}
-.pullup-title-cn{font-size:10px;font-weight:500;color:var(--gray3)}
+.pullup-title-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray3)}
+.pullup-title-cn{font-size:13px;font-weight:600;color:var(--gray1)}
 .pullup-best{font-size:13px;font-weight:700;color:var(--green)}
 .pullup-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:16px}
 .pullup-day{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--black3);border:1px solid var(--border);color:var(--gray3);transition:all 0.2s}
@@ -275,14 +276,44 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 
 .recover-card{margin:0 16px 12px;background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:20px}
 .recover-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.recover-label-en{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray2)}
-.recover-label-cn{font-size:10px;font-weight:500;color:var(--gray3)}
+.recover-label-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray3)}
+.recover-label-cn{font-size:13px;font-weight:600;color:var(--gray1)}
 .recover-score{font-size:36px;font-weight:800;letter-spacing:-1.5px;color:var(--green)}
 .recover-bar-track{height:8px;background:var(--black3);border-radius:4px;overflow:hidden;margin-bottom:10px}
 .recover-bar-fill{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
 .recover-hint{font-size:13px;color:var(--gray2);line-height:1.5}
 .recover-hint strong{color:var(--white)}
 
+/* ── Posture Reset Module (v4.0) ── */
+.pr-card{margin:0 16px 16px;background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden}
+.pr-hero{padding:20px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(255,159,10,0.07),transparent 60%)}
+.pr-hero-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray3)}
+.pr-hero-cn{font-size:22px;font-weight:800;letter-spacing:-0.5px;color:var(--white);margin-top:4px}
+.pr-hero-score{font-size:12px;color:var(--gray2);margin-top:6px}
+.pr-hero-score strong{color:var(--amber);font-size:16px;font-weight:800}
+.pr-progress{padding:16px 20px;border-bottom:1px solid var(--border)}
+.pr-progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.pr-progress-label{font-size:12px;font-weight:600;color:var(--gray1)}
+.pr-progress-pct{font-size:14px;font-weight:800;color:var(--amber)}
+.pr-progress-note{font-size:10px;color:var(--gray3);margin-top:8px}
+.pr-issue{padding:16px 20px;border-bottom:1px solid var(--border)}
+.pr-issue:last-of-type{border-bottom:none}
+.pr-issue-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pr-issue-num{width:24px;height:24px;border-radius:8px;background:rgba(255,159,10,0.08);border:1px solid rgba(255,159,10,0.25);color:var(--amber);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pr-issue-en{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray4)}
+.pr-issue-cn{font-size:15px;font-weight:700;color:var(--white);margin-top:1px}
+.pr-ex{display:flex;align-items:center;gap:10px;padding:7px 0}
+.pr-ex-dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 4px rgba(0,230,118,0.4);flex-shrink:0}
+.pr-ex-name{flex:1}
+.pr-ex-name-cn{font-size:13px;font-weight:600;color:var(--gray1)}
+.pr-ex-name-en{font-size:8px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gray4);margin-top:1px}
+.pr-ex-dose{font-size:12px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;flex-shrink:0}
+.pr-daily{margin:16px 20px 20px;padding:14px 16px;background:var(--black2);border:1px solid rgba(0,230,118,0.15);border-radius:14px}
+.pr-daily-title-en{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green)}
+.pr-daily-title-cn{font-size:14px;font-weight:700;color:var(--white);margin:3px 0 6px}
+.pr-daily-text{font-size:12px;color:var(--gray2);line-height:1.7}
+.pullup-milestone{margin:0 16px 4px;padding:12px 16px;background:var(--green-dim);border:1px solid rgba(0,230,118,0.2);border-radius:14px;font-size:12px;color:var(--gray1);line-height:1.6}
+.pullup-milestone strong{color:var(--green);font-weight:800}
 /* ============================================================
    PAGE: GALLERY
    ============================================================ */
@@ -293,15 +324,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .g-hero-mask{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.05) 0%,rgba(0,0,0,0.05) 35%,rgba(0,0,0,0.55) 65%,rgba(0,0,0,0.92) 85%,rgba(0,0,0,1) 100%);z-index:1}
 .g-hero-content{position:absolute;bottom:0;left:0;right:0;padding:0 24px 36px;z-index:2}
 .g-hero-eyebrow{font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:#D4A853;margin-bottom:6px}
-.g-hero-title{font-family:'Playfair Display',Georgia,serif;font-size:44px;font-weight:900;line-height:1.0;letter-spacing:-1px;color:#FDFBF7;margin-bottom:8px}
-.g-hero-sub{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-size:13px;color:rgba(253,251,247,0.6);line-height:1.4}
+.g-hero-title{font-family:'Inter',-apple-system,sans-serif;font-size:40px;font-weight:800;line-height:1.1;letter-spacing:-1px;color:#FDFBF7;margin-bottom:8px}
+.g-hero-sub{font-size:12px;font-weight:500;color:rgba(253,251,247,0.6);line-height:1.4}
 .g-hero-dots{display:flex;gap:5px;margin-top:12px}
 .g-hero-dot{width:18px;height:2px;border-radius:1px;background:rgba(253,251,247,0.25);transition:background 0.4s}
 .g-hero-dot.active{background:#D4A853;width:28px}
 .g-hero-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;z-index:2;padding-bottom:60px}
-.g-hero-empty-title{font-family:'Playfair Display',Georgia,serif;font-size:52px;font-weight:900;line-height:1.0;letter-spacing:-2px;color:#FDFBF7;text-align:center;padding:0 28px}
+.g-hero-empty-title{font-family:'Inter',-apple-system,sans-serif;font-size:40px;font-weight:800;line-height:1.25;letter-spacing:-1px;color:#FDFBF7;text-align:center;padding:0 28px}
 .g-hero-empty-line{width:40px;height:1px;background:#D4A853;margin:16px auto}
-.g-hero-empty-sub{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-size:13px;color:rgba(253,251,247,0.45);text-align:center;padding:0 40px;line-height:1.6}
+.g-hero-empty-sub{font-size:12px;font-weight:500;color:rgba(253,251,247,0.45);text-align:center;padding:0 40px;line-height:1.6}
 .g-upload-row{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.06);flex-wrap:wrap}
 .g-upload-btn{display:flex;align-items:center;gap:8px;background:rgba(212,168,83,0.06);border:1px solid rgba(212,168,83,0.25);border-radius:10px;padding:10px 16px;color:#D4A853;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.2s;flex-shrink:0}
 .g-upload-btn:active{transform:scale(0.97);background:rgba(212,168,83,0.12)}
@@ -330,8 +361,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .g-card img{width:100%;height:100%;object-fit:cover;display:block}
 .g-card-mask{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,0.85) 100%)}
 .g-card-body{position:absolute;bottom:0;left:0;right:0;padding:12px}
-.g-card-date{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:900;line-height:1;color:#FDFBF7;letter-spacing:-0.5px;margin-bottom:3px}
-.g-card-cap{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-size:11px;color:rgba(253,251,247,0.55);line-height:1.3}
+.g-card-date{font-family:'Inter',-apple-system,sans-serif;font-size:16px;font-weight:800;line-height:1;color:#FDFBF7;letter-spacing:-0.5px;margin-bottom:3px}
+.g-card-cap{font-size:11px;font-weight:500;color:rgba(253,251,247,0.55);line-height:1.3}
 .g-card-accent{position:absolute;top:12px;right:12px;width:28px;height:2px;background:#D4A853;border-radius:1px}
 .g-card-num{position:absolute;top:10px;left:10px;font-size:10px;font-weight:600;letter-spacing:1.5px;color:rgba(253,251,247,0.5);background:rgba(0,0,0,0.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:3px 7px;line-height:1}
 
@@ -339,8 +370,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
    PAGE: SUPPLEMENTS
    ============================================================ */
 .supp-hero{padding:32px 24px 28px;border-bottom:1px solid var(--border)}
-.supp-hero-label-en{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green)}
-.supp-hero-label-cn{font-size:10px;font-weight:500;color:var(--green);opacity:0.7;margin-top:1px}
+.supp-hero-label-en{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);opacity:0.75}
+.supp-hero-label-cn{font-size:14px;font-weight:700;color:var(--green);opacity:1;margin-top:2px}
 .supp-hero-title{font-size:40px;font-weight:800;letter-spacing:-2px;line-height:1;color:var(--white);margin-bottom:10px}
 .supp-hero-sub{font-size:14px;color:var(--gray2);line-height:1.5}
 .supp-hero-sub strong{color:var(--white)}
@@ -353,8 +384,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .supp-cat-icon.purple{background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.2)}
 .supp-cat-icon.amber{background:rgba(255,159,10,0.08);border:1px solid rgba(255,159,10,0.2)}
 .supp-cat-info{flex:1}
-.supp-cat-name-en{font-size:14px;font-weight:700;color:var(--white);letter-spacing:-0.2px}
-.supp-cat-name-cn{font-size:11px;font-weight:400;color:var(--gray3);margin-top:1px}
+.supp-cat-name-en{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray3)}
+.supp-cat-name-cn{font-size:14px;font-weight:700;color:var(--white);letter-spacing:-0.2px;margin-top:1px}
 .supp-cat-count{font-size:12px;font-weight:600;color:var(--gray3);background:var(--black3);border:1px solid var(--border);border-radius:20px;padding:3px 10px}
 
 .supp-item{padding:14px 20px;display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid var(--border);transition:background 0.2s}
@@ -367,7 +398,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .supp-item-dot.occasional{background:var(--amber);box-shadow:0 0 6px rgba(255,159,10,0.3)}
 .supp-item-body{flex:1}
 .supp-item-name{font-size:14px;font-weight:600;color:var(--white);line-height:1.4}
-.supp-item-name-cn{font-size:12px;font-weight:400;color:var(--gray3);margin-top:1px}
+.supp-item-name-cn{font-size:13px;font-weight:600;color:var(--gray1);margin-top:1px}
 .supp-item-meta{display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
 .supp-item-dose{font-size:11px;font-weight:600;color:var(--gray2);background:var(--black2);border:1px solid var(--border);border-radius:6px;padding:2px 8px}
 .supp-item-tag{font-size:10px;font-weight:600;color:var(--green);background:var(--green-dim);border:1px solid rgba(0,230,118,0.15);border-radius:6px;padding:2px 8px}
@@ -378,8 +409,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .supp-schedule-card{margin:0 16px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
 .supp-schedule-header{display:flex;align-items:center;gap:8px;margin-bottom:14px}
 .supp-schedule-icon{width:32px;height:32px;border-radius:8px;background:var(--green-dim);border:1px solid rgba(0,230,118,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.supp-schedule-title-en{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray2)}
-.supp-schedule-title-cn{font-size:11px;font-weight:500;color:var(--gray3);margin-top:1px}
+.supp-schedule-title-en{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray3)}
+.supp-schedule-title-cn{font-size:14px;font-weight:700;color:var(--white);margin-top:1px}
 .supp-schedule-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .supp-schedule-slot{background:var(--black2);border-radius:12px;padding:12px 14px;border:1px solid rgba(255,255,255,0.03)}
 .supp-schedule-time{font-size:13px;font-weight:700;color:var(--white);margin-bottom:6px}
@@ -401,8 +432,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .supp-product-icon.amber{background:rgba(255,159,10,0.08);border:1px solid rgba(255,159,10,0.2)}
 .supp-product-icon.red{background:rgba(255,59,48,0.08);border:1px solid rgba(255,59,48,0.2)}
 .supp-product-title{flex:1}
-.supp-product-name-en{font-size:16px;font-weight:700;color:var(--white);letter-spacing:-0.3px;line-height:1.3}
-.supp-product-name-cn{font-size:12px;font-weight:400;color:var(--gray3);margin-top:2px}
+.supp-product-name-en{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray3);line-height:1.2}
+.supp-product-name-cn{font-size:16px;font-weight:700;color:var(--white);letter-spacing:-0.3px;margin-top:2px}
 .supp-product-tag{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green);background:var(--green-dim);border:1px solid rgba(0,230,118,0.15);border-radius:6px;padding:3px 10px;display:inline-block;margin-top:6px}
 .supp-product-tag.thermo{color:var(--amber);background:rgba(255,159,10,0.06);border-color:rgba(255,159,10,0.15)}
 .supp-product-tag.protein{color:var(--blue);background:rgba(59,130,246,0.06);border-color:rgba(59,130,246,0.15)}
@@ -410,25 +441,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 .supp-product-tag.mineral{color:#00BFA5;background:rgba(0,191,165,0.06);border-color:rgba(0,191,165,0.15)}
 .supp-product-section{padding:14px 20px;border-bottom:1px solid var(--border)}
 .supp-product-section:last-child{border-bottom:none}
-.supp-section-title-en{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray3);margin-bottom:8px}
-.supp-section-title-cn{font-size:10px;font-weight:500;color:var(--gray4);margin-top:1px}
+.supp-section-title-en{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray4);margin-bottom:2px}
+.supp-section-title-cn{font-size:13px;font-weight:600;color:var(--gray1);margin-top:0;margin-bottom:8px}
 .supp-ingredient-row{display:flex;align-items:center;gap:8px;padding:5px 0}
 .supp-ingredient-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
 .supp-ingredient-name{font-size:13px;font-weight:600;color:var(--white);flex:1}
+.supp-ingredient-sub{font-size:8px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gray4);margin-top:2px;line-height:1.3}
 .supp-ingredient-dose{font-size:12px;font-weight:600;color:var(--gray2);font-variant-numeric:tabular-nums}
 .supp-howto-row{display:flex;align-items:center;gap:8px;padding:4px 0}
 .supp-howto-icon{width:16px;height:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.supp-howto-text{font-size:13px;color:var(--gray1);line-height:1.5}
+.supp-howto-text{font-size:13px;color:var(--gray1);line-height:1.6}
+.supp-howto-sub{font-size:10px;font-weight:500;color:var(--gray3);margin-top:4px;line-height:1.5}
 .supp-howto-text strong{color:var(--white);font-weight:600}
 .supp-warning{padding:10px 14px;border-radius:8px;background:rgba(255,159,10,0.06);border:1px solid rgba(255,159,10,0.12);margin-top:8px}
-.supp-warning-text{font-size:12px;color:var(--amber);font-weight:500}
+.supp-warning-text{font-size:12px;color:var(--amber);font-weight:600}
+.supp-warning-sub{font-size:9px;color:var(--amber);opacity:0.55;font-weight:500;margin-top:3px;line-height:1.4}
 
 /* Timeline v2 */
 .supp-timeline-card{margin:0 16px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
 .supp-timeline-header{display:flex;align-items:center;gap:8px;margin-bottom:16px}
 .supp-timeline-icon{width:32px;height:32px;border-radius:8px;background:var(--green-dim);border:1px solid rgba(0,230,118,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.supp-timeline-title-en{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray2)}
-.supp-timeline-title-cn{font-size:11px;font-weight:500;color:var(--gray3);margin-top:1px}
+.supp-timeline-title-en{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray3)}
+.supp-timeline-title-cn{font-size:13px;font-weight:600;color:var(--gray1);margin-top:1px}
 .supp-timeline-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
 .supp-timeline-item:last-child{border-bottom:none;padding-bottom:0}
 .supp-timeline-item:first-child{padding-top:0}
@@ -447,7 +481,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
   <div class="splash-logo-wrap">
     <img class="splash-logo" src="logo.jpg" alt="Sculpt Eric">
   </div>
-  <div class="splash-tagline">Train Effectively</div>
+  <div class="splash-tagline">每一组，都算数</div>
   <div class="splash-bar"><div class="splash-bar-fill"></div></div>
 </div>
 
@@ -455,22 +489,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 <div class="header">
   <div class="header-row">
     <div class="app-wordmark">
-      <div class="app-wordmark-en">Sculpt Eric</div>
       <div class="app-wordmark-cn">雕塑艾瑞克</div>
+      <div class="app-wordmark-en">SCULPT ERIC</div>
     </div>
     <div class="score-pills">
       <div class="score-pill">
         <span class="score-pill-num" id="score-body">77</span>
         <div class="score-pill-label">
-          <span class="score-pill-label-en">Body</span>
           <span class="score-pill-label-cn">身体</span>
+          <span class="score-pill-label-en">BODY</span>
         </div>
       </div>
       <div class="score-pill">
         <span class="score-pill-num" id="score-posture">79</span>
         <div class="score-pill-label">
-          <span class="score-pill-label-en">Posture</span>
           <span class="score-pill-label-cn">体态</span>
+          <span class="score-pill-label-en">POSTURE</span>
         </div>
       </div>
     </div>
@@ -484,10 +518,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 
   <div class="body-hero">
     <div class="body-hero-date">
-      <span class="body-hero-date-en">AUGUST 5, 2026</span>
-      <span class="body-hero-date-cn">2026年8月5日</span>
+      <span class="body-hero-date-en">DATA AS OF</span>
+      <span class="body-hero-date-cn">2026年12月 · 数据更新</span>
     </div>
-    <div class="body-hero-title">Your Body,<br><span>Quantified.</span></div>
+    <div class="body-hero-title">你的身体，<br><span>用数据说话。</span></div>
     <div class="body-hero-sub">最新 Visbody 扫描结果 &middot; 46 项指标分析完成</div>
   </div>
 
@@ -500,13 +534,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
           <circle id="ring-fat" cx="40" cy="40" r="35" class="ring-fill" stroke="#00E676" stroke-dasharray="220" stroke-dashoffset="220" style="stroke-dashoffset:220"/>
         </svg>
         <div class="ring-center">
-          <div class="ring-val green" id="ring-fat-val">7.2</div>
+          <div class="ring-val green" id="ring-fat-val">9</div>
           <span class="ring-unit">%</span>
         </div>
       </div>
-      <div class="ring-label-en">Body Fat</div>
+      <div class="ring-label-en">BODY FAT</div>
       <div class="ring-label-cn">体脂率</div>
-      <div class="ring-trend">-8.8% vs 6月</div>
+      <div class="ring-trend">目标 10% · 达成</div>
     </div>
     <div class="hero-ring-tile">
       <div class="ring-wrap">
@@ -519,7 +553,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
           <span class="ring-unit">kg</span>
         </div>
       </div>
-      <div class="ring-label-en">Weight</div>
+      <div class="ring-label-en">WEIGHT</div>
       <div class="ring-label-cn">体重</div>
       <div class="ring-trend">-2.7 kg</div>
     </div>
@@ -534,7 +568,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
           <span class="ring-unit">kg</span>
         </div>
       </div>
-      <div class="ring-label-en">Muscle</div>
+      <div class="ring-label-en">MUSCLE</div>
       <div class="ring-label-cn">肌肉量</div>
       <div class="ring-trend">+88.1%</div>
     </div>
@@ -544,7 +578,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
   <div class="bmi-card">
     <div class="bmi-header">
       <div class="bmi-header-left">
-        <div class="bmi-title-en">BMI Body Mass Index</div>
+        <div class="bmi-title-en">BMI BODY MASS INDEX</div>
         <div class="bmi-title-cn">身体质量指数</div>
       </div>
       <div>
@@ -556,27 +590,27 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
       <div class="bmi-gauge-dot" id="bmi-dot" style="left:0%"></div>
     </div>
     <div class="bmi-gauge-labels">
-      <span>Under</span><span>Normal</span><span>Over</span><span>Obese</span>
+      <span>偏轻</span><span>标准</span><span>超重</span><span>肥胖</span>
     </div>
     <div class="bmi-status">
       <div class="bmi-status-dot"></div>
-      <span class="bmi-status-text">Standard</span>
       <span class="bmi-status-text-cn">标准范围</span>
+      <span class="bmi-status-text-en">STANDARD</span>
     </div>
   </div>
 
   <!-- Body Composition -->
   <div class="section-label">
-    <div class="section-label-en">Body Composition</div>
+    <div class="section-label-en">BODY COMPOSITION</div>
     <div class="section-label-cn">身体成分分析</div>
   </div>
   <div class="comp-card">
     <div class="comp-header">
       <div>
-        <div class="comp-title-en">Composition Analysis</div>
+        <div class="comp-title-en">COMPOSITION ANALYSIS</div>
         <div class="comp-title-cn">成分分析</div>
       </div>
-      <div class="comp-date">Aug 5, 2026</div>
+      <div class="comp-date">2026年12月24日</div>
     </div>
     <div class="comp-body">
       <div class="comp-donut">
@@ -589,16 +623,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
         <div class="comp-donut-center">
           <div class="comp-donut-val">64.5</div>
           <div class="comp-donut-unit">kg</div>
-          <div class="comp-donut-label">Total</div>
+          <div class="comp-donut-label">体重</div>
         </div>
       </div>
       <div class="comp-grid">
         <div class="comp-item">
           <div class="comp-item-top">
-            <div class="comp-val green">59.9</div>
+            <div class="comp-val green">58.7</div>
             <div class="comp-unit">kg</div>
           </div>
-          <div class="comp-name-en">Fat-Free</div>
+          <div class="comp-name-en">FAT-FREE</div>
           <div class="comp-name-cn">去脂体重</div>
         </div>
         <div class="comp-item">
@@ -606,7 +640,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
             <div class="comp-val green">35.3</div>
             <div class="comp-unit">kg</div>
           </div>
-          <div class="comp-name-en">Skeletal Muscle</div>
+          <div class="comp-name-en">SKELETAL MUSCLE</div>
           <div class="comp-name-cn">骨骼肌</div>
         </div>
         <div class="comp-item">
@@ -614,7 +648,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
             <div class="comp-val">12.4</div>
             <div class="comp-unit">kg</div>
           </div>
-          <div class="comp-name-en">Protein</div>
+          <div class="comp-name-en">PROTEIN</div>
           <div class="comp-name-cn">蛋白质</div>
         </div>
         <div class="comp-item">
@@ -622,7 +656,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
             <div class="comp-val">3.9</div>
             <div class="comp-unit">kg</div>
           </div>
-          <div class="comp-name-en">Minerals</div>
+          <div class="comp-name-en">MINERALS</div>
           <div class="comp-name-cn">无机盐</div>
         </div>
       </div>
@@ -631,13 +665,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 
   <!-- Health Scores -->
   <div class="section-label">
-    <div class="section-label-en">Health Scores</div>
+    <div class="section-label-en">HEALTH SCORES</div>
     <div class="section-label-cn">健康评分</div>
   </div>
   <div class="health-card">
     <div class="health-header">
       <div>
-        <div class="health-title-en">Health Metrics</div>
+        <div class="health-title-en">HEALTH METRICS</div>
         <div class="health-title-cn">健康指标</div>
       </div>
     </div>
@@ -647,7 +681,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
           <div class="health-val">1705</div>
           <div class="health-unit">kcal</div>
         </div>
-        <div class="health-name-en">Basal Metabolic</div>
+        <div class="health-name-en">BASAL METABOLIC</div>
         <div class="health-name-cn">基础代谢</div>
         <div class="health-status">Above Avg &middot; 偏高</div>
       </div>
@@ -656,7 +690,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
           <div class="health-val green">32</div>
           <div class="health-unit">y</div>
         </div>
-        <div class="health-name-en">Metabolic Age</div>
+        <div class="health-name-en">METABOLIC AGE</div>
         <div class="health-name-cn">代谢年龄</div>
         <div class="health-status">-4 vs Actual &middot; 年轻4岁</div>
       </div>
@@ -664,7 +698,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
         <div class="health-top">
           <div class="health-val green">1.0</div>
         </div>
-        <div class="health-name-en">Visceral Fat</div>
+        <div class="health-name-en">VISCERAL FAT</div>
         <div class="health-name-cn">内脏脂肪</div>
         <div class="health-status">Very Low &middot; 极低</div>
       </div>
@@ -672,7 +706,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
         <div class="health-top">
           <div class="health-val">0.80</div>
         </div>
-        <div class="health-name-en">Waist-Hip Ratio</div>
+        <div class="health-name-en">WAIST-HIP RATIO</div>
         <div class="health-name-cn">腰臀比</div>
         <div class="health-status">Standard &middot; 标准</div>
       </div>
@@ -681,7 +715,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
           <div class="health-val">61.7</div>
           <div class="health-unit">%</div>
         </div>
-        <div class="health-name-en">Water %</div>
+        <div class="health-name-en">WATER %</div>
         <div class="health-name-cn">水分率</div>
         <div class="health-status">Standard &middot; 标准</div>
       </div>
@@ -690,7 +724,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
           <div class="health-val">43.6</div>
           <div class="health-unit">kg</div>
         </div>
-        <div class="health-name-en">Total Water</div>
+        <div class="health-name-en">TOTAL WATER</div>
         <div class="health-name-cn">总水分</div>
         <div class="health-status">Standard &middot; 标准</div>
       </div>
@@ -699,13 +733,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 
   <!-- Posture -->
   <div class="section-label">
-    <div class="section-label-en">Posture Assessment</div>
+    <div class="section-label-en">POSTURE ASSESSMENT</div>
     <div class="section-label-cn">体态评估</div>
   </div>
   <div class="posture-card">
     <div class="posture-header">
       <div>
-        <div class="posture-title-en">Detected Issues</div>
+        <div class="posture-title-en">DETECTED ISSUES</div>
         <div class="posture-title-cn">检测到的问题</div>
       </div>
       <div class="posture-score">Score 79 &middot; 评分79</div>
@@ -722,17 +756,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 
   <!-- AI Insight -->
   <div class="section-label">
-    <div class="section-label-en">Insight</div>
+    <div class="section-label-en">INSIGHT</div>
     <div class="section-label-cn">智能分析</div>
   </div>
   <div class="insight-card">
     <div class="insight-eyebrow">
       <div class="insight-eyebrow-dot"></div>
-      <span class="insight-eyebrow-en">AI Assessment</span>
+      <span class="insight-eyebrow-en">AI ASSESSMENT</span>
       <span class="insight-eyebrow-cn">AI 评估</span>
     </div>
     <div class="insight-message">
-      体脂率从 16.0% 降至 7.2% — 这是 exceptional 的结果。肌肉量 56.8kg 保持优秀。你已达到巅峰状态，建议将重心转向体态矫正和肌肉维持。
+      体脂率从 16.0% 降至 <strong>9%</strong>，10% 目标已达成 — 进入<strong>增肌维持期</strong>，后续增肌期体脂小幅波动属正常。肌肉量 56.8kg 保持优秀。下一步重心：体态矫正与肌肉维持。
     </div>
   </div>
 
@@ -744,18 +778,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 <div id="page-trends" class="page">
 
   <div class="trend-hero">
-    <div class="trend-eyebrow-en">Body Fat Trend</div>
+    <div class="trend-eyebrow-en">BODY FAT TREND</div>
     <div class="trend-eyebrow-cn">体脂率趋势</div>
-    <div class="trend-number green" id="trend-fat-hero">7.2<span class="unit">%</span></div>
+    <div class="trend-number green" id="trend-fat-hero">9<span class="unit">%</span></div>
     <div class="trend-caption" id="trend-fat-caption">
-      Started at <strong>16.0%</strong> — down <strong>8.8%</strong>. 已超越所有目标。
+      目标达成 — 累计下降 <strong>7%</strong>，进入<strong>增肌维持期</strong>。
     </div>
   </div>
 
   <div class="progress-block">
     <div class="progress-header">
       <div>
-        <div class="progress-label-en">Fat Loss Journey</div>
+        <div class="progress-label-en">FAT LOSS JOURNEY</div>
         <div class="progress-label-cn">减脂旅程</div>
       </div>
       <div class="progress-pct" id="fat-pct-num">100%</div>
@@ -764,24 +798,24 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
       <div class="progress-fill" id="fat-fill" style="width:100%"></div>
     </div>
     <div class="progress-endpoints">
-      <div class="progress-ep">Start <span>16.0%</span></div>
-      <div class="progress-ep">Target <span>12.0%</span></div>
+      <div class="progress-ep">起点 <span>16.0%</span></div>
+      <div class="progress-ep">目标 <span>10.0%</span></div>
     </div>
   </div>
 
   <div class="chart-block">
     <div class="chart-header">
       <div>
-        <div class="chart-title-en">Fat Loss Chart</div>
+        <div class="chart-title-en">FAT LOSS CHART</div>
         <div class="chart-title-cn">体脂变化图</div>
       </div>
-      <div class="chart-current" id="fat-chart-current">7.2%</div>
+      <div class="chart-current" id="fat-chart-current">9%</div>
     </div>
     <svg id="fat-svg" class="chart-svg" viewBox="0 0 340 140"></svg>
   </div>
 
   <div class="timeline-block">
-    <div class="timeline-title-en">Record History</div>
+    <div class="timeline-title-en">RECORD HISTORY</div>
     <div class="timeline-title-cn">记录历史</div>
     <div id="fat-tl"></div>
   </div>
@@ -789,18 +823,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
   <div style="height:1px;background:var(--border)"></div>
 
   <div class="trend-hero">
-    <div class="trend-eyebrow-en">Weight Trend</div>
+    <div class="trend-eyebrow-en">WEIGHT TREND</div>
     <div class="trend-eyebrow-cn">体重趋势</div>
     <div class="trend-number" id="trend-wt-hero">64.5<span class="unit">kg</span></div>
     <div class="trend-caption" id="trend-wt-caption">
-      Down from <strong>67.8 kg</strong> peak. 更精瘦，更强壮。
+      较峰值回落 0.5kg，较低点回升 2.8kg — 增肌期，正常波动。
     </div>
   </div>
 
   <div class="progress-block">
     <div class="progress-header">
       <div>
-        <div class="progress-label-en">Weight History</div>
+        <div class="progress-label-en">WEIGHT HISTORY</div>
         <div class="progress-label-cn">体重历史</div>
       </div>
     </div>
@@ -808,21 +842,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
       <div class="progress-fill" id="wt-fill" style="width:0%"></div>
     </div>
     <div class="progress-endpoints">
-      <div class="progress-ep">Start <span>66.2 kg</span></div>
-      <div class="progress-ep">Peak <span>67.8 kg</span></div>
+      <div class="progress-ep">起点 <span>66.2 kg</span></div>
+      <div class="progress-ep">峰值 <span>67.8 kg</span></div>
     </div>
   </div>
 
   <div class="kpi-row">
-    <div class="kpi-cell"><div class="kpi-val" id="w-max">67.8kg</div><div class="kpi-lbl-en">Peak</div><div class="kpi-lbl-cn">最高</div></div>
-    <div class="kpi-cell"><div class="kpi-val" id="w-min">64.5kg</div><div class="kpi-lbl-en">Low</div><div class="kpi-lbl-cn">最低</div></div>
-    <div class="kpi-cell"><div class="kpi-val" id="w-avg">66.3kg</div><div class="kpi-lbl-en">Average</div><div class="kpi-lbl-cn">平均</div></div>
+    <div class="kpi-cell"><div class="kpi-val" id="w-max">67.8kg</div><div class="kpi-lbl-en">PEAK</div><div class="kpi-lbl-cn">最高</div></div>
+    <div class="kpi-cell"><div class="kpi-val" id="w-min">64.5kg</div><div class="kpi-lbl-en">LOW</div><div class="kpi-lbl-cn">最低</div></div>
+    <div class="kpi-cell"><div class="kpi-val" id="w-avg">66.3kg</div><div class="kpi-lbl-en">AVERAGE</div><div class="kpi-lbl-cn">平均</div></div>
   </div>
 
   <div class="chart-block">
     <div class="chart-header">
       <div>
-        <div class="chart-title-en">Weight Chart</div>
+        <div class="chart-title-en">WEIGHT CHART</div>
         <div class="chart-title-cn">体重变化图</div>
       </div>
       <div class="chart-current" id="wt-chart-current">64.5 kg</div>
@@ -831,7 +865,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
   </div>
 
   <div class="timeline-block">
-    <div class="timeline-title-en">Weight History</div>
+    <div class="timeline-title-en">WEIGHT LOG</div>
     <div class="timeline-title-cn">体重记录</div>
     <div id="wt-tl"></div>
   </div>
@@ -844,14 +878,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 <div id="page-train" class="page">
 
   <div class="train-hero">
-    <div class="train-hero-label-en">Pull-Up Program</div>
-    <div class="train-hero-label-cn">引体向上计划</div>
-    <div class="train-hero-title">BUILD<br>YOUR<br>STRENGTH</div>
-    <div class="train-hero-sub">Every rep counts. <strong>本周目标: 5x10.</strong> 保持规律，身体自会跟随。</div>
+    <div class="train-hero-label-en">TRAINING PROGRAMS</div>
+    <div class="train-hero-label-cn">训练计划</div>
+    <div class="train-hero-title">力量，<br>雕刻中。</div>
+    <div class="train-hero-sub">每一组，都算数。本周目标 <strong>5×10</strong>。保持规律，身体自会跟随。<br><span style="display:inline-block;margin-top:5px;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray4)">Every rep counts</span></div>
   </div>
 
   <div class="section-label">
-    <div class="section-label-en">Programs</div>
+    <div class="section-label-en">PROGRAMS</div>
     <div class="section-label-cn">训练计划</div>
   </div>
 
@@ -860,10 +894,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
       <svg width="26" height="26" viewBox="0 0 24 24" fill="#00E676"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29l-1.43-1.43z"/></svg>
     </div>
     <div class="program-info">
-      <div class="program-name">Pull-Up Mastery</div>
-      <div class="program-meta">8 Weeks &middot; 渐进式超负荷</div>
+      <div class="program-name">引体向上 · Pull-Up Mastery</div>
+      <div class="program-meta">8 周 &middot; 渐进式超负荷 &middot; 单次最佳 20 个</div>
     </div>
     <div class="program-action"><div class="program-action-icon"></div></div>
+  </div>
+
+  <div class="program-card">
+    <div class="program-icon" style="background:rgba(255,159,10,0.08);border-color:rgba(255,159,10,0.25)">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="#FF9F0A"><path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-1 6h2l1 4h3v2h-2.7l-.5 8h-2l-.5-8H11v-2h3l-1-4zm-6 4h4l-1 10H6l-1-4 2-1-3-1 1-4z"/></svg>
+    </div>
+    <div class="program-info">
+      <div class="program-name">体态矫正 &middot; Posture Reset</div>
+      <div class="program-meta">12 周 &middot; 每日 10 分钟 &middot; Visbody 79 分</div>
+    </div>
+    <div class="program-action" style="background:var(--amber)"><div class="program-action-icon"></div></div>
   </div>
 
   <div class="program-card" style="opacity:0.5">
@@ -871,37 +916,128 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
       <svg width="26" height="26" viewBox="0 0 24 24" fill="#888"><path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5 0.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>
     </div>
     <div class="program-info">
-      <div class="program-name">HIIT Burn</div>
-      <div class="program-meta">Coming Soon &middot; 即将推出</div>
+      <div class="program-name">HIIT 燃脂 · HIIT Burn</div>
+      <div class="program-meta">即将推出 &middot; Coming Soon</div>
     </div>
     <div class="program-action" style="background:var(--gray4)"><div class="program-action-icon" style="border-color:var(--gray2)"></div></div>
   </div>
 
   <div class="section-label">
-    <div class="section-label-en">This Week</div>
+    <div class="section-label-en">POSTURE RESET &middot; 12 WEEKS</div>
+    <div class="section-label-cn">体态矫正计划</div>
+  </div>
+
+  <div class="pr-card">
+    <div class="pr-hero">
+      <div class="pr-hero-en">POSTURE RESET &middot; 12-WEEK PROGRAM</div>
+      <div class="pr-hero-cn">体态矫正 &middot; 12 周</div>
+      <div class="pr-hero-score">Visbody 评估 <strong>79</strong> 分 &middot; 检出 6 项体态问题</div>
+    </div>
+    <div class="pr-progress">
+      <div class="pr-progress-top">
+        <span class="pr-progress-label">第 1 周 / 共 12 周</span>
+        <span class="pr-progress-pct">8%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:8%"></div></div>
+      <div class="pr-progress-note">每日 10 分钟 &middot; 12 周后复评 Visbody，目标 85+ 分</div>
+    </div>
+  <div class="pr-issue">
+    <div class="pr-issue-head">
+      <div class="pr-issue-num">1</div>
+      <div>
+        <div class="pr-issue-en">FORWARD HEAD</div>
+        <div class="pr-issue-cn">头前引</div>
+      </div>
+    </div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">收下巴</div><div class="pr-ex-name-en">CHIN TUCK</div></div><div class="pr-ex-dose">3组×10次</div></div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">靠墙颈部后缩</div><div class="pr-ex-name-en">WALL NECK RETRACTION</div></div><div class="pr-ex-dose">3组×10次</div></div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">颈深屈肌激活</div><div class="pr-ex-name-en">DEEP NECK FLEXOR</div></div><div class="pr-ex-dose">2组×30秒</div></div>
+  </div>  <div class="pr-issue">
+    <div class="pr-issue-head">
+      <div class="pr-issue-num">2</div>
+      <div>
+        <div class="pr-issue-en">RIGHT ROUND SHOULDER</div>
+        <div class="pr-issue-cn">右圆肩</div>
+      </div>
+    </div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">门框胸肌拉伸</div><div class="pr-ex-name-en">DOORWAY PEC STRETCH</div></div><div class="pr-ex-dose">3组×30秒</div></div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">面拉</div><div class="pr-ex-name-en">FACE PULL</div></div><div class="pr-ex-dose">3组×15次</div></div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">肩外旋</div><div class="pr-ex-name-en">EXTERNAL ROTATION</div></div><div class="pr-ex-dose">2组×15次</div></div>
+  </div>  <div class="pr-issue">
+    <div class="pr-issue-head">
+      <div class="pr-issue-num">3</div>
+      <div>
+        <div class="pr-issue-en">UNEVEN SHOULDERS</div>
+        <div class="pr-issue-cn">高低肩</div>
+      </div>
+    </div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">单侧肩部提沉（低侧）</div><div class="pr-ex-name-en">UNILATERAL SHRUG</div></div><div class="pr-ex-dose">3组×12次</div></div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">农夫行走</div><div class="pr-ex-name-en">FARMER'S CARRY</div></div><div class="pr-ex-dose">3组×30秒</div></div>
+  </div>  <div class="pr-issue">
+    <div class="pr-issue-head">
+      <div class="pr-issue-num">4</div>
+      <div>
+        <div class="pr-issue-en">PELVIC ANTERIOR SHIFT</div>
+        <div class="pr-issue-cn">骨盆前移</div>
+      </div>
+    </div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">骨盆前后倾控制训练</div><div class="pr-ex-name-en">PELVIC TILT CONTROL</div></div><div class="pr-ex-dose">3组×10次</div></div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">臀桥</div><div class="pr-ex-name-en">GLUTE BRIDGE</div></div><div class="pr-ex-dose">3组×12次</div></div>
+  </div>  <div class="pr-issue">
+    <div class="pr-issue-head">
+      <div class="pr-issue-num">5</div>
+      <div>
+        <div class="pr-issue-en">PELVIC POSTERIOR TILT</div>
+        <div class="pr-issue-cn">骨盆后倾</div>
+      </div>
+    </div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">死虫式</div><div class="pr-ex-name-en">DEAD BUG</div></div><div class="pr-ex-dose">3组×10次</div></div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">髋屈肌拉伸</div><div class="pr-ex-name-en">HIP FLEXOR STRETCH</div></div><div class="pr-ex-dose">2组×30秒</div></div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">猫牛式</div><div class="pr-ex-name-en">CAT-COW</div></div><div class="pr-ex-dose">2组×10次</div></div>
+  </div>  <div class="pr-issue">
+    <div class="pr-issue-head">
+      <div class="pr-issue-num">6</div>
+      <div>
+        <div class="pr-issue-en">LEG LENGTH DISCREPANCY</div>
+        <div class="pr-issue-cn">长短腿</div>
+      </div>
+    </div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">靠墙单腿站立平衡</div><div class="pr-ex-name-en">WALL SINGLE-LEG STAND</div></div><div class="pr-ex-dose">3组×30秒/侧</div></div>
+      <div class="pr-ex"><div class="pr-ex-dot"></div><div class="pr-ex-name"><div class="pr-ex-name-cn">短腿侧提踵</div><div class="pr-ex-name-en">SINGLE-LEG CALF RAISE</div></div><div class="pr-ex-dose">3组×15次</div></div>
+  </div>
+    <div class="pr-daily">
+      <div class="pr-daily-title-en">DAILY 10-MIN ROUTINE</div>
+      <div class="pr-daily-title-cn">每日 10 分钟矫正例程</div>
+      <div class="pr-daily-text">收下巴 2×10 → 门框胸肌拉伸 1 分钟 → 面拉 2×15 → 死虫式 2×10 → 靠墙单腿站立 每侧 30 秒。配合恢复分数联动：恢复 <strong>≥85</strong> 可加一组，<strong>&lt;70</strong> 当天减量。</div>
+    </div>
+  </div>
+
+  <div class="section-label">
+    <div class="section-label-en">WEEKLY LOG</div>
     <div class="section-label-cn">本周记录</div>
   </div>
 
   <div class="pullup-card">
     <div class="pullup-header">
       <div>
-        <div class="pullup-title-en">Weekly Log</div>
-        <div class="pullup-title-cn">周历</div>
+        <div class="pullup-title-en">WEEKLY LOG</div>
+        <div class="pullup-title-cn">引体向上周历</div>
       </div>
-      <div class="pullup-best" id="pullup-best">Best: 4 reps</div>
+      <div class="pullup-best" id="pullup-best">单次最佳 20 个</div>
     </div>
     <div class="pullup-grid" id="pullup-grid"></div>
   </div>
+  <div class="pullup-milestone">引体向上里程碑 — 7月 <strong>5</strong> 个 → 10月 <strong>10</strong> 个 → 今天 <strong>20</strong> 个 &middot; 4 个月，<strong>4 倍</strong></div>
 
   <div class="section-label">
-    <div class="section-label-en">Recovery</div>
+    <div class="section-label-en">RECOVERY</div>
     <div class="section-label-cn">恢复状态</div>
   </div>
 
   <div class="recover-card">
     <div class="recover-top">
       <div>
-        <div class="recover-label-en">Recovery Score</div>
+        <div class="recover-label-en">RECOVERY SCORE</div>
         <div class="recover-label-cn">恢复分数</div>
       </div>
       <div class="recover-score" id="recover-score">87</div>
@@ -915,13 +1051,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
   </div>
 
   <div class="section-label">
-    <div class="section-label-en">Muscle Growth</div>
+    <div class="section-label-en">MUSCLE GROWTH</div>
     <div class="section-label-cn">增肌阶段</div>
   </div>
   <div class="insight-card" style="margin:0 16px 16px">
     <div class="insight-eyebrow">
       <div class="insight-eyebrow-dot"></div>
-      <span class="insight-eyebrow-en">Current Phase</span>
+      <span class="insight-eyebrow-en">CURRENT PHASE</span>
       <span class="insight-eyebrow-cn">当前阶段</span>
     </div>
     <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px">
@@ -929,7 +1065,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
       <div style="font-size:28px;color:var(--gray2);font-weight:600">Bulk</div>
     </div>
     <div class="insight-message">
-      当前体重 <strong>64.5 kg</strong> 体脂 <strong>7.2%</strong>。你已达到极度精瘦状态。建议在控制热量盈余的前提下增肌。
+      当前体重 <strong>64.5 kg</strong> 体脂 <strong>9%</strong>。10% 目标达成，进入增肌维持期。建议在控制热量盈余的前提下增肌。
     </div>
   </div>
 
@@ -944,19 +1080,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
     <div class="g-hero-mask"></div>
     <div class="g-hero-content" id="g-hero-content" style="display:none">
       <div class="g-hero-eyebrow" id="g-hero-eyebrow">Latest Session</div>
-      <div class="g-hero-title" id="g-hero-title">JUNE &middot; WEEK 3</div>
-      <div class="g-hero-sub" id="g-hero-sub">66.8 kg &middot; Body Fat 16%</div>
+      <div class="g-hero-title" id="g-hero-title">6月 &middot; 第 3 周</div>
+      <div class="g-hero-sub" id="g-hero-sub">66.8 kg &middot; 体脂 16%</div>
       <div class="g-hero-dots" id="g-hero-dots"></div>
     </div>
     <div class="g-hero-empty" id="g-hero-empty">
-      <div class="g-hero-empty-title">"EVERY REP<br>IS A PAGE."</div>
+      <div class="g-hero-empty-title">「每一次训练，<br>都是一页。」</div>
       <div class="g-hero-empty-line"></div>
       <div class="g-hero-empty-sub">你的蜕变故事<br>通过照片讲述。</div>
     </div>
   </div>
 
   <div class="g-summary" id="g-summary-row">
-    <span class="g-summary-text" id="g-sum-photos">0 Photos</span>
+    <span class="g-summary-text" id="g-sum-photos">0 张照片</span>
     <span class="g-summary-sep">&middot;</span>
     <span class="g-summary-text" id="g-sum-weeks">0 Weeks</span>
     <span class="g-summary-sep">&middot;</span>
@@ -967,13 +1103,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
     <input type="file" id="g-upload-input" accept="image/*" style="display:none">
     <button class="g-upload-btn" onclick="document.getElementById('g-upload-input').click()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-      <span id="g-upload-btn-text">Upload Photo · 上传照片</span>
+      <span id="g-upload-btn-text">上传照片 &middot; Upload</span>
     </button>
     <span class="g-upload-hint" id="g-upload-hint">JPG / PNG · 最大 10MB</span>
   </div>
-  <div class="g-upload-toast" id="g-upload-toast">Photo saved · 照片已保存</div>
+  <div class="g-upload-toast" id="g-upload-toast">照片已保存 &middot; Saved</div>
 
-  <div class="g-section-label" id="g-section-label" style="display:none">THE ARCHIVE &middot; 档案</div>
+  <div class="g-section-label" id="g-section-label" style="display:none">档案 &middot; THE ARCHIVE</div>
   <div class="g-grid" id="g-grid"></div>
 
 </div>
@@ -984,21 +1120,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
 <div id="page-supplements" class="page">
 
   <div class="supp-hero">
-    <div class="supp-hero-label-en">Supplement Stack</div>
+    <div class="supp-hero-label-en">SUPPLEMENT STACK</div>
     <div class="supp-hero-label-cn">补剂方案</div>
-    <div class="supp-hero-title">FUEL<br>YOUR<br>GAINS</div>
-    <div class="supp-hero-sub">Every supplement has a purpose. <strong>精准补给，事半功倍。</strong></div>
+    <div class="supp-hero-title">精准补给，<br>科学增肌。</div>
+    <div class="supp-hero-sub">每一份补剂，都有它的使命。<strong>精准补给，事半功倍。</strong><br><span style="display:inline-block;margin-top:5px;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray4)">Every supplement has a purpose</span></div>
   </div>
 
   <div class="section-label">
-    <div class="section-label-en">My Products</div>
+    <div class="section-label-en">MY PRODUCTS</div>
     <div class="section-label-cn">我的补剂</div>
   </div>
 
   <div id="supp-products"></div>
 
   <div class="section-label">
-    <div class="section-label-en">Daily Timeline</div>
+    <div class="section-label-en">DAILY TIMELINE</div>
     <div class="section-label-cn">每日时间线</div>
   </div>
 
@@ -1008,7 +1144,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
         <svg width="16" height="16" viewBox="0 0 24 24" fill="#00E676"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
       </div>
       <div>
-        <div class="supp-timeline-title-en">When to Take</div>
+        <div class="supp-timeline-title-en">WHEN TO TAKE</div>
         <div class="supp-timeline-title-cn">服用时间线</div>
       </div>
     </div>
@@ -1025,35 +1161,35 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text'
     <div class="tab-icon-wrap">
       <svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
     </div>
-    <div class="tab-label-en">Body</div>
+    <div class="tab-label-en">BODY</div>
     <div class="tab-label-cn">身体</div>
   </div>
   <div class="tab" onclick="SCULPT.switchTab('trends')">
     <div class="tab-icon-wrap">
       <svg class="tab-icon" viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
     </div>
-    <div class="tab-label-en">Trends</div>
+    <div class="tab-label-en">TRENDS</div>
     <div class="tab-label-cn">趋势</div>
   </div>
   <div class="tab" onclick="SCULPT.switchTab('train')">
     <div class="tab-icon-wrap">
       <svg class="tab-icon" viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29l-1.43-1.43z"/></svg>
     </div>
-    <div class="tab-label-en">Train</div>
+    <div class="tab-label-en">TRAIN</div>
     <div class="tab-label-cn">训练</div>
   </div>
   <div class="tab" onclick="SCULPT.switchTab('gallery')">
     <div class="tab-icon-wrap">
       <svg class="tab-icon" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
     </div>
-    <div class="tab-label-en">Gallery</div>
-    <div class="tab-label-cn">画廊</div>
+    <div class="tab-label-en">GALLERY</div>
+    <div class="tab-label-cn">相册</div>
   </div>
   <div class="tab" onclick="SCULPT.switchTab('supplements')">
     <div class="tab-icon-wrap">
       <svg class="tab-icon" viewBox="0 0 24 24"><path d="M6 3h12v2H6zm11 3H7c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-1 9h-2.5v2.5h-3V15H8v-3h2.5V9.5h3V12H16v3z"/></svg>
     </div>
-    <div class="tab-label-en">Supps</div>
+    <div class="tab-label-en">SUPPS</div>
     <div class="tab-label-cn">补给</div>
   </div>
 </div>
@@ -1064,15 +1200,15 @@ window.SCULPT = (function() {
   const D = {
     startDate: '2026-06-16',
     bodyComposition: {
-      date: '2026-08-05', weight: 64.5, fat: 7.2, fatKg: 4.6, fatFree: 59.9,
+      date: '2026-12-24', weight: 64.5, fat: 9.0, fatKg: 5.8, fatFree: 58.7,
       muscle: 56.8, skeletalMuscle: 35.3, protein: 12.4, minerals: 3.9,
       totalWater: 43.6, intracellularWater: 26.7, extracellularWater: 16.9,
       bmi: 21.1, bmr: 1705, metabolicAge: 32, visceralFat: 1.0, waistHip: 0.80, waterPct: 61.7,
       bodyScore: 77, postureScore: 79
     },
-    fat: { start: 16.0, target: 12.0, records: [{ date: '2025-06-01', value: 16.0 }, { date: '2026-08-05', value: 7.2 }] },
-    weight: { records: [{ date: '2026-06-10', value: 66.2 }, { date: '2026-06-15', value: 66.4 }, { date: '2026-06-16', value: 67.0 }, { date: '2026-06-18', value: 67.8 }, { date: '2026-06-28', value: 66.8 }, { date: '2026-08-05', value: 64.5 }, { date: '2026-08-09', value: 67.35 }] },
-    pullups: [{ date:'2026-06-16', reps:4 }],
+    fat: { start: 16.0, target: 10.0, records: [{ date: '2025-06-01', value: 16.0 }, { date: '2026-08-05', value: 7.2 }, { date: '2026-12-24', value: 9.0 }] },
+    weight: { records: [{ date: '2026-06-10', value: 66.2 }, { date: '2026-06-15', value: 66.4 }, { date: '2026-06-16', value: 67.0 }, { date: '2026-06-18', value: 67.8 }, { date: '2026-06-28', value: 66.8 }, { date: '2026-08-05', value: 64.5 }, { date: '2026-08-09', value: 67.35 }, { date: '2026-12-24', value: 64.5 }] },
+    pullups: [{ date:'2026-06-16', reps:4 }, { date:'2026-07-10', reps:5 }, { date:'2026-10-10', reps:10 }, { date:'2026-12-24', reps:20 }],
     photos: [
       { src: 'photo_pullup_01.jpg', date: '2026-06-16', caption: 'Pull-Up &middot; Life Fitness SYNRGY360' },
       { src: 'photo_boulder_01.jpg', date: '2026-06-16', caption: 'Bouldering &middot; Overhang' },
@@ -1292,10 +1428,10 @@ window.SCULPT = (function() {
     const ty = pt + cH - ((target - yMin) / ySpan * cH);
     if (ty >= pt && ty <= pt + cH) {
       html += `<line x1="${pl}" y1="${ty.toFixed(1)}" x2="${W-pr}" y2="${ty.toFixed(1)}" stroke="#00E676" stroke-width="1" stroke-dasharray="4,4"/>`;
-      html += `<text x="${W-pr+3}" y="${(ty+3.5).toFixed(1)}" font-size="9" fill="#00E676">goal</text>`;
+      html += `<text x="${pl+3}" y="${(ty-4).toFixed(1)}" font-size="9" fill="#00E676" text-anchor="start">目标 ${target}${unit}</text>`;
     }
     if (n === 0) {
-      html += `<text x="${W/2}" y="${H/2}" font-size="12" fill="#444" text-anchor="middle">No data yet</text>`;
+      html += `<text x="${W/2}" y="${H/2}" font-size="12" fill="#444" text-anchor="middle">暂无数据</text>`;
       svg.innerHTML = html; return;
     }
     const cx = i => n <= 1 ? pl + cW / 2 : pl + i * cW / (n - 1);
@@ -1340,9 +1476,10 @@ window.SCULPT = (function() {
     const fatPct = Math.max(0, Math.min(100, (start - latestFat) / (start - target) * 100));
 
     $('trend-fat-hero').innerHTML = `${fmt1(latestFat)}<span class="unit">%</span>`;
-    $('trend-fat-caption').innerHTML = fatDiff > 0
-      ? `Started at <strong>16.0%</strong> — down <strong>${fmt1(start - latestFat)}%</strong>. 已超越所有目标。`
-      : `<strong>Goal reached.</strong> 已超越目标。`;
+    const reached = latestFat <= target;
+    $('trend-fat-caption').innerHTML = reached
+      ? `目标达成（超额）— 累计下降 <strong>${fmt1(start - latestFat)} 个百分点</strong>，进入<strong>增肌维持期</strong>。`
+      : `已下降 <strong>${fmt1(start - latestFat)} 个百分点</strong>，距目标还有 <strong>${fmt1(latestFat - target)} 个百分点</strong>。`;
     $('fat-pct-num').textContent = Math.round(fatPct) + '%';
     $('fat-fill').style.width = fatPct + '%';
     $('fat-chart-current').textContent = fmt1(latestFat) + '%';
@@ -1356,14 +1493,20 @@ window.SCULPT = (function() {
     const fRev = [...fatSorted].reverse();
     ftl.innerHTML = fRev.map((r, i) => {
       const isStart = r.date === '2025-06-01';
-      return `<div class="tl-item"><div class="tl-node ${isStart ? '' : 'green'}">${isStart ? 'S' : '&darr;'}</div><div class="tl-body"><div class="tl-date">${r.date}</div><div class="tl-desc">${isStart ? 'Where It Started &middot; 起点' : 'Body Fat Update &middot; 体脂更新'} — <strong>${fmt1(r.value)}%</strong></div></div></div>`;
+      const prevF = fRev[i+1];
+      const df = prevF ? (r.value - prevF.value) : 0;
+      const dir = isStart ? 'S' : (df <= 0 ? '&darr;' : '&uarr;');
+      const deltaTxt = (prevF && Math.abs(df) > 0.01) ? `<span style="color:var(--${df <= 0 ? 'green' : 'amber'});font-size:11px;margin-left:6px">${df > 0 ? '+' : ''}${df.toFixed(1)}%</span>` : '';
+      return `<div class="tl-item"><div class="tl-node ${isStart ? '' : 'green'}">${dir}</div><div class="tl-body"><div class="tl-date">${r.date}</div><div class="tl-desc">${isStart ? '起点 &middot; START' : '体脂更新 &middot; UPDATE'} — <strong>${fmt1(r.value)}%</strong>${deltaTxt}</div></div></div>`;
     }).join('');
 
     const wtRecs = D.weight.records;
     const wtSorted = [...wtRecs].sort((a,b) => a.date.localeCompare(b.date));
     const latestWt = wtSorted[wtSorted.length-1].value;
     $('trend-wt-hero').innerHTML = `${fmt1(latestWt)}<span class="unit">kg</span>`;
-    $('trend-wt-caption').innerHTML = `Down from <strong>67.8 kg</strong> peak. 更精瘦，更强壮。`;
+    const peakWt = Math.max(...wtRecs.map(r => r.value));
+    const lowWt = Math.min(...wtRecs.map(r => r.value));
+    $('trend-wt-caption').innerHTML = `较峰值 ${fmt1(peakWt)}kg 回落 <strong>${fmt1(peakWt - latestWt)}kg</strong>，增肌期维持，属正常波动。`;
     $('wt-chart-current').textContent = fmt1(latestWt) + ' kg';
 
     const wtVals = wtSorted.map(r => r.value);
@@ -1378,7 +1521,13 @@ window.SCULPT = (function() {
 
     const wtl = $('wt-tl');
     const wRev = [...wtSorted].reverse();
-    wtl.innerHTML = wRev.map(r => `<div class="tl-item"><div class="tl-node green">&uarr;</div><div class="tl-body"><div class="tl-date">${r.date}</div><div class="tl-desc">Weight Logged &middot; 体重记录 — <strong>${fmt1(r.value)} kg</strong></div></div></div>`).join('');
+    wtl.innerHTML = wRev.map((r, i) => {
+      const prev = wRev[i+1];
+      const dir = prev ? (r.value >= prev.value ? '&uarr;' : '&darr;') : '&middot;';
+      const delta = prev ? (r.value - prev.value) : 0;
+      const deltaTxt = prev ? `<span style="color:var(--${delta <= 0 ? 'green' : 'amber'});font-size:11px;margin-left:6px">${delta > 0 ? '+' : ''}${delta.toFixed(1)}kg</span>` : '';
+      return `<div class="tl-item"><div class="tl-node green">${dir}</div><div class="tl-body"><div class="tl-date">${r.date}</div><div class="tl-desc">体重记录 &middot; WEIGHT LOG — <strong>${fmt1(r.value)} kg</strong>${deltaTxt}</div></div></div>`;
+    }).join('');
   }
 
   function renderPullups() {
@@ -1393,7 +1542,7 @@ window.SCULPT = (function() {
       days.push({ ds, reps: rec ? rec.reps : null, isToday });
     }
     const best = D.pullups.length ? Math.max(...D.pullups.map(p => p.reps)) : null;
-    $('pullup-best').textContent = best ? `Best: ${best} reps &middot; 最佳${best}次` : 'Best: —';
+    $('pullup-best').textContent = best ? `单次最佳 ${best} 个 · BEST ${best} REPS` : '暂无记录';
     grid.innerHTML = days.map(d => {
       let cls = 'pullup-day';
       if (d.isToday) cls += ' today';
@@ -1412,9 +1561,9 @@ window.SCULPT = (function() {
     const days = new Set(photos.map(p => p.date)).size;
     const weeks = Math.ceil(days / 7) || 0;
 
-    $('g-sum-photos').textContent = n + (n === 1 ? ' Photo' : ' Photos') + ' &middot; ' + n + '张';
-    $('g-sum-weeks').textContent = weeks + (weeks === 1 ? ' Week' : ' Weeks') + ' &middot; ' + weeks + '周';
-    $('g-sum-days').textContent = days + ' Days &middot; ' + days + '天';
+    $('g-sum-photos').textContent = n + ' 张照片 · ' + n + (n === 1 ? ' PHOTO' : ' PHOTOS');
+    $('g-sum-weeks').textContent = weeks + ' 周 · ' + weeks + (weeks === 1 ? ' WEEK' : ' WEEKS');
+    $('g-sum-days').textContent = days + ' 天 · ' + days + (days === 1 ? ' DAY' : ' DAYS');
 
     const hero = $('g-hero');
     const heroContent = $('g-hero-content');
@@ -1452,10 +1601,12 @@ window.SCULPT = (function() {
       dots.forEach((el, i) => el.classList.toggle('active', i === idx));
       const p = heroPhotos[idx];
       const d = new Date(p.date + 'T00:00:00');
-      const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-      $('g-hero-eyebrow').textContent = 'Session · ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() + ' · ' + d.getDate() + '日';
-      $('g-hero-title').textContent = months[d.getMonth()] + ' · WEEK ' + Math.ceil(d.getDate()/7);
-      $('g-hero-sub').textContent = p.caption || 'Sculpt Eric · Training Session · 训练';
+      const monthsCN = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+      const monthsEN = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+      const wkinm = Math.ceil(d.getDate()/7);
+      $('g-hero-eyebrow').textContent = 'SESSION · ' + monthsEN[d.getMonth()] + ' · 训练';
+      $('g-hero-title').textContent = monthsCN[d.getMonth()] + ' · 第 ' + wkinm + ' 周';
+      $('g-hero-sub').textContent = p.caption || 'Sculpt Eric · 训练 · Training';
     }
 
     updateHeroDisplay(0);
@@ -1470,8 +1621,8 @@ window.SCULPT = (function() {
     const gridPhotos = sorted;
     $('g-grid').innerHTML = gridPhotos.map((p, i) => {
       const d = new Date(p.date + 'T00:00:00');
-      const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-      const dateLabel = d.getDate() + ' ' + months[d.getMonth()] + ' · ' + d.getDate() + '日';
+      const monthsCN = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+      const dateLabel = monthsCN[d.getMonth()] + d.getDate() + '日';
       const num = String(i + 1).padStart(2, '0');
       return `<div class="g-card" style="animation-delay:${i*0.06}s"><img src="${p.src}" alt="" loading="lazy"><div class="g-card-mask"></div><div class="g-card-num">${num}</div><div class="g-card-accent"></div><div class="g-card-body"><div class="g-card-date">${dateLabel}</div>${p.caption ? `<div class="g-card-cap">${p.caption}</div>` : ''}</div></div>`;
     }).join('');
@@ -1503,7 +1654,7 @@ window.SCULPT = (function() {
       const file = e.target.files[0];
       if (!file || !file.type.match('image/')) return;
       if (file.size > 10 * 1024 * 1024) {
-        alert('File too large. Max 10MB.');
+        alert('文件过大，最大 10MB。');
         return;
       }
       const reader = new FileReader();
@@ -1537,7 +1688,7 @@ window.SCULPT = (function() {
     $('score-body').textContent = bc.bodyScore;
     $('score-posture').textContent = bc.postureScore;
 
-    $('ring-fat-val').textContent = fmt1(bc.fat);
+    $('ring-fat-val').textContent = fmt0(bc.fat);
     $('ring-wt-val').textContent = fmt1(bc.weight);
     $('ring-mus-val').textContent = fmt1(bc.muscle);
 
@@ -1591,46 +1742,50 @@ window.SCULPT = (function() {
             <div class="supp-product-title">
               <div class="supp-product-name-en">${p.name}</div>
               <div class="supp-product-name-cn">${p.nameCn}</div>
-              <div class="supp-product-tag ${tagClass[p.tag] || ''}">${p.tagEn} · ${p.tagCn}</div>
+              <div class="supp-product-tag ${tagClass[p.tag] || ''}">${p.tagCn} · ${p.tagEn}</div>
             </div>
           </div>
         </div>
 
         <div class="supp-product-section">
-          <div class="supp-section-title-en">Ingredients · 成分</div>
+          <div class="supp-section-title-en">INGREDIENTS</div>
+          <div class="supp-section-title-cn">成分</div>
           ${p.ingredients.map(ing => `
             <div class="supp-ingredient-row">
               <div class="supp-ingredient-dot" style="background:${ing.color};box-shadow:0 0 4px ${ing.color}80"></div>
-              <div class="supp-ingredient-name">${ing.name} <span style="color:var(--gray3)">· ${ing.nameCn}</span></div>
+              <div class="supp-ingredient-name">${ing.nameCn || ing.name}<div class="supp-ingredient-sub">${ing.name}</div></div>
               <div class="supp-ingredient-dose">${ing.dose}</div>
             </div>
           `).join('')}
           <div class="supp-ingredient-row" style="margin-top:6px;padding-top:8px;border-top:1px solid var(--border)">
             <div class="supp-ingredient-dot" style="background:var(--gray3)"></div>
-            <div class="supp-ingredient-name" style="color:var(--gray2)">Serving Size · 单次剂量</div>
-            <div class="supp-ingredient-dose">${p.serving}</div>
+            <div class="supp-ingredient-name" style="color:var(--gray2)">单次剂量<div class="supp-ingredient-sub">SERVING SIZE</div></div>
+            <div class="supp-ingredient-dose">${p.servingCn}</div>
           </div>
           <div class="supp-ingredient-row">
             <div class="supp-ingredient-dot" style="background:var(--gray3)"></div>
-            <div class="supp-ingredient-name" style="color:var(--gray2)">Per Bottle · 每瓶</div>
-            <div class="supp-ingredient-dose">${p.perBottle}</div>
+            <div class="supp-ingredient-name" style="color:var(--gray2)">每瓶<div class="supp-ingredient-sub">PER BOTTLE</div></div>
+            <div class="supp-ingredient-dose">${p.perBottleCn}</div>
           </div>
         </div>
 
         <div class="supp-product-section">
-          <div class="supp-section-title-en">Purpose · 作用</div>
-          <div class="supp-howto-text">${p.purpose} <span style="color:var(--gray3)">${p.purposeCn}</span></div>
+          <div class="supp-section-title-en">PURPOSE</div>
+          <div class="supp-section-title-cn">作用</div>
+          <div class="supp-howto-text">${p.purposeCn}<div class="supp-howto-sub">${p.purpose}</div></div>
         </div>
 
         <div class="supp-product-section">
-          <div class="supp-section-title-en">How to Take · 服用方法</div>
-          <div class="supp-howto-text">${p.howTo} <span style="color:var(--gray3)">${p.howToCn}</span></div>
-          ${p.warning ? `<div class="supp-warning"><div class="supp-warning-text">${p.warning} · ${p.warningCn}</div></div>` : ''}
+          <div class="supp-section-title-en">HOW TO TAKE</div>
+          <div class="supp-section-title-cn">服用方法</div>
+          <div class="supp-howto-text">${p.howToCn}<div class="supp-howto-sub">${p.howTo}</div></div>
+          ${p.warning ? `<div class="supp-warning"><div class="supp-warning-text">${p.warningCn}</div><div class="supp-warning-sub">${p.warning}</div></div>` : ''}
         </div>
 
         <div class="supp-product-section">
-          <div class="supp-section-title-en">Schedule · 服用频率</div>
-          <div class="supp-howto-text"><strong>${p.frequency}</strong> <span style="color:var(--gray3)">${p.frequencyCn}</span></div>
+          <div class="supp-section-title-en">SCHEDULE</div>
+          <div class="supp-section-title-cn">服用频率</div>
+          <div class="supp-howto-text"><strong>${p.frequencyCn}</strong><div class="supp-howto-sub">${p.frequency}</div></div>
         </div>
       </div>
     `).join('');
@@ -1638,21 +1793,21 @@ window.SCULPT = (function() {
     const timeline = $('supp-timeline');
     if (timeline) {
       const slots = [
-        { time: '07:00', timeCn: '早晨', products: products.filter(p => p.schedule === 'Morning') },
-        { time: 'Pre-Workout', timeCn: '训练前', products: products.filter(p => p.schedule === 'Pre-Workout') },
-        { time: 'Post-Workout', timeCn: '训练后', products: products.filter(p => p.schedule === 'Post-Workout') },
-        { time: '22:00', timeCn: '睡前', products: products.filter(p => p.schedule === 'Bedtime') }
+        { time: '早晨', timeCn: '07:00', products: products.filter(p => p.schedule === 'Morning') },
+        { time: '训练前', timeCn: 'PRE-WORKOUT', products: products.filter(p => p.schedule === 'Pre-Workout') },
+        { time: '训练后', timeCn: 'POST-WORKOUT', products: products.filter(p => p.schedule === 'Post-Workout') },
+        { time: '睡前', timeCn: '22:00', products: products.filter(p => p.schedule === 'Bedtime') }
       ].filter(s => s.products.length > 0);
 
       timeline.innerHTML = slots.map(s => `
         <div class="supp-timeline-item">
           <div class="supp-timeline-time">${s.time}</div>
           <div class="supp-timeline-body">
-            <div class="supp-timeline-products">${s.products.map(p => p.name + ' · ' + p.nameCn).join('<br>')}</div>
+            <div class="supp-timeline-products">${s.products.map(p => p.nameCn + ' · ' + p.name).join('<br>')}</div>
             <div class="supp-timeline-note">${s.timeCn}</div>
           </div>
         </div>
-      `).join('') || '<div class="supp-timeline-item"><div class="supp-timeline-note" style="color:var(--gray3)">Add products to see timeline · 添加产品后显示时间线</div></div>';
+      `).join('') || '<div class="supp-timeline-item"><div class="supp-timeline-note" style="color:var(--gray3)">添加产品后显示时间线</div></div>';
     }
   }
 
